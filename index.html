@@ -3,494 +3,572 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vivekvardhan Panchala | Applied AI Engineer</title>
-<meta name="description" content="Vivekvardhan Panchala: final-year at BITS Pilani. I build AI systems for lending: document intelligence, credit risk models and model-free OCR pipelines.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230d9488'/><text x='50' y='68' font-size='52' text-anchor='middle' font-family='Arial' font-weight='700' fill='white'>VP</text></svg>">
+<title>Vivekvardhan Panchala | AI Engineer</title>
+<meta name="description" content="Vivekvardhan Panchala, AI engineer and final-year at BITS Pilani. Hybrid RAG with verified citations, fine-tuned vision models and explainable credit models.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%230f766e'/><text x='50' y='67' font-size='50' text-anchor='middle' font-family='Arial' font-weight='800' fill='white'>VP</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f6f7f9; --surface:#ffffff; --surface-2:#f0f2f5; --border:#e3e7ee;
-  --text:#0f172a; --muted:#5b6474; --faint:#8a93a3;
-  --accent:#0d9488; --accent-2:#0f766e; --accent-soft:#e6f6f4; --accent-line:#99e0d7;
-  --warn:#b45309; --warn-soft:#fef3e2;
-  --shadow:0 1px 2px rgba(15,23,42,.04),0 4px 16px rgba(15,23,42,.05);
-  --shadow-lg:0 8px 40px rgba(15,23,42,.12);
-  --radius:18px;
+  --bg:#f7f8f6; --surface:#ffffff; --surface-2:#f1f4f2; --border:#e2e8e4; --grid:rgba(15,23,42,.045);
+  --text:#0c1512; --muted:#55615c; --faint:#8b9691;
+  --accent:#0f766e; --accent-2:#14b8a6; --accent-soft:#e3f5f2; --accent-line:#a7e3da;
+  --hot:#c2410c; --hot-soft:#fff1e8; --hot-line:#fdc9a8;
+  --shadow:0 1px 2px rgba(12,21,18,.04),0 6px 24px rgba(12,21,18,.06);
+  --shadow-lg:0 20px 60px rgba(12,21,18,.18);
+  --r:22px;
 }
 :root[data-theme="dark"]{
-  --bg:#0b0f14; --surface:#121820; --surface-2:#18202a; --border:#232d3a;
-  --text:#e8edf3; --muted:#9aa6b6; --faint:#6b7788;
-  --accent:#2dd4bf; --accent-2:#5eead4; --accent-soft:#0f2a28; --accent-line:#155e57;
-  --warn:#fbbf24; --warn-soft:#2a2112;
-  --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 16px rgba(0,0,0,.25);
-  --shadow-lg:0 8px 40px rgba(0,0,0,.5);
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#0b0f14; --surface:#121820; --surface-2:#18202a; --border:#232d3a;
-    --text:#e8edf3; --muted:#9aa6b6; --faint:#6b7788;
-    --accent:#2dd4bf; --accent-2:#5eead4; --accent-soft:#0f2a28; --accent-line:#155e57;
-    --warn:#fbbf24; --warn-soft:#2a2112;
-    --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 16px rgba(0,0,0,.25);
-    --shadow-lg:0 8px 40px rgba(0,0,0,.5);
-  }
+  --bg:#0a0f0e; --surface:#111917; --surface-2:#16201e; --border:#22302d; --grid:rgba(255,255,255,.035);
+  --text:#e9f1ee; --muted:#9db0aa; --faint:#6c7d78;
+  --accent:#2dd4bf; --accent-2:#5eead4; --accent-soft:#0f2724; --accent-line:#1d5b53;
+  --hot:#fb923c; --hot-soft:#2a1a10; --hot-line:#7c3a14;
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 6px 24px rgba(0,0,0,.3);
+  --shadow-lg:0 20px 60px rgba(0,0,0,.6);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .3s,color .3s}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:44px 44px;transition:background-color .3s,color .3s}
 a{color:inherit;text-decoration:none}
-.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-::selection{background:var(--accent-soft);color:var(--accent-2)}
+.mono{font-family:"JetBrains Mono",monospace}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2),var(--hot));z-index:100}
 
 /* nav */
-nav{position:sticky;top:0;z-index:50;backdrop-filter:saturate(180%) blur(14px);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid transparent;transition:border-color .3s}
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid transparent;transition:border-color .3s}
 nav.scrolled{border-bottom-color:var(--border)}
-.nav-in{display:flex;align-items:center;justify-content:space-between;height:68px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em}
-.logo-mark{width:34px;height:34px;border-radius:10px;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800}
-:root[data-theme="dark"] .logo-mark{color:#062b27}
-.nav-links{display:flex;gap:4px;align-items:center}
-.nav-links a{padding:8px 14px;border-radius:999px;font-size:14px;font-weight:600;color:var(--muted);transition:all .2s}
-.nav-links a:hover{color:var(--text);background:var(--surface-2)}
-.icon-btn{width:40px;height:40px;border-radius:12px;border:1px solid var(--border);background:var(--surface);display:grid;place-items:center;cursor:pointer;color:var(--text);transition:all .2s}
-.icon-btn:hover{border-color:var(--accent);color:var(--accent)}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:700;font-size:14px;border:1px solid var(--border);background:var(--surface);transition:all .2s;cursor:pointer;color:var(--text)}
-.btn:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
-.btn-primary{background:var(--text);color:var(--bg);border-color:var(--text)}
-.btn-primary:hover{background:var(--accent);border-color:var(--accent);color:#fff}
-.menu-btn{display:none}
+.nav-in{display:flex;align-items:center;gap:18px;height:68px}
+.logo{font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.logo b{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--accent);color:#fff;font-size:13px}
+:root[data-theme="dark"] .logo b{color:#04201c}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);border:1px solid var(--border);background:var(--surface);padding:5px 12px;border-radius:99px}
+.dot{width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.links{margin-left:auto;display:flex;align-items:center;gap:4px}
+.links a.l{font-size:14px;color:var(--muted);padding:8px 12px;border-radius:10px;transition:.2s}
+.links a.l:hover{color:var(--text);background:var(--surface-2)}
+.icon-btn{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;border:1px solid var(--border);background:var(--surface);color:var(--muted);cursor:pointer;transition:.2s}
+.icon-btn:hover{color:var(--accent);border-color:var(--accent-line);transform:translateY(-1px)}
+.icon-btn svg{width:17px;height:17px}
+.btn{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:14px;padding:12px 20px;border-radius:13px;border:1px solid var(--border);background:var(--surface);cursor:pointer;transition:.2s;font-family:inherit;color:var(--text)}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--accent-line)}
+.btn.primary{background:var(--text);color:var(--bg);border-color:var(--text)}
+.btn.primary:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.sm{padding:8px 14px;font-size:13px;border-radius:11px}
+.btn svg{width:16px;height:16px}
+.menu{display:none}
 
 /* hero */
-.hero{padding:88px 0 56px;position:relative}
-.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--border) 1px,transparent 1px);background-size:22px 22px;mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 30%,transparent 75%);z-index:-1;opacity:.7}
-.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--border);font-size:12px;color:var(--muted);box-shadow:var(--shadow)}
-.dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.5);animation:pulse 2s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
-h1{font-size:clamp(36px,6vw,64px);line-height:1.06;letter-spacing:-.035em;font-weight:800;margin:22px 0 20px;max-width:900px}
-h1 .hl{color:var(--accent)}
-.lead{font-size:clamp(16px,2vw,19px);color:var(--muted);max-width:680px}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:56px}
-.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
-.stat b{display:block;font-size:30px;letter-spacing:-.03em;font-weight:800}
-.stat span{font-size:13px;color:var(--muted)}
-.stat .mono{font-size:11px;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:6px}
+.hero{padding:88px 0 40px;position:relative;overflow-x:clip}
+.blob{position:absolute;width:560px;height:560px;border-radius:50%;filter:blur(90px);opacity:.35;z-index:-1;pointer-events:none}
+.b1{background:var(--accent-2);top:-120px;right:-80px}
+.b2{background:#fdba74;top:200px;right:280px;width:320px;height:320px;opacity:.25}
+:root[data-theme="dark"] .blob{opacity:.14}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font:500 12px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid var(--border);background:var(--surface);padding:6px 14px;border-radius:99px}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--hot)}
+h1{font-size:clamp(52px,8.4vw,104px);line-height:.98;letter-spacing:-.045em;font-weight:800;margin:26px 0 18px}
+.tagline{font-size:clamp(22px,2.7vw,32px);font-weight:700;letter-spacing:-.02em;line-height:1.25;max-width:700px;min-height:2.5em}
+.tagline .g{background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.rotor{color:var(--hot)}
+.caret{display:inline-block;width:3px;height:.95em;background:var(--hot);vertical-align:-3px;margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lead{font-size:18px;color:var(--muted);max-width:680px;margin:22px 0 32px}
+.lead b{color:var(--text);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:64px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:24px;box-shadow:var(--shadow);transition:.25s;position:relative;overflow:hidden}
+.stat:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.stat .n{font:700 34px "JetBrains Mono",monospace;letter-spacing:-.03em;color:var(--accent)}
+.stat .n.hot{color:var(--hot)}
+.stat h4{font-size:13px;font-weight:700;margin:6px 0 10px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.stat p{font-size:13px;color:var(--muted);line-height:1.5}
 
+
+.term{position:absolute;right:28px;top:150px;width:390px;background:#0c1512;color:#cfe3dc;border-radius:18px;box-shadow:var(--shadow-lg);border:1px solid #22302d;font:12.5px/1.75 "JetBrains Mono",monospace;overflow:hidden;transform:rotate(1.5deg);transition:transform .4s}
+.term:hover{transform:rotate(0) translateY(-4px)}
+.term .bar{display:flex;gap:7px;align-items:center;padding:12px 16px;border-bottom:1px solid #22302d;color:#6c7d78;font-size:11.5px}
+.term .bar i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.term .bar i:nth-child(2){background:#febc2e}.term .bar i:nth-child(3){background:#28c840;margin-right:8px}
+.term pre{padding:16px 18px;margin:0;white-space:pre;font:inherit}
+.term .c{color:#6c7d78}.term .k{color:#5eead4}.term .o{color:#fb923c}.term .w{color:#fff}
+@media (max-width:1180px){.term{display:none}}
 /* sections */
-section{padding:72px 0}
-.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
-h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.03em;line-height:1.15;margin:10px 0 12px;font-weight:800}
-.sub{color:var(--muted);max-width:640px;margin-bottom:36px}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+section{padding:96px 0 24px}
+.kicker{font:500 12px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+h2{font-size:clamp(34px,4.6vw,52px);letter-spacing:-.035em;line-height:1.05;font-weight:800;margin:10px 0 12px}
+.sub{color:var(--muted);max-width:660px;font-size:17px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:34px}
+
+/* filters */
+.filters{display:flex;gap:6px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--border);padding:5px;border-radius:14px}
+.filters button{font:600 13px "Plus Jakarta Sans",sans-serif;border:0;background:transparent;color:var(--muted);padding:8px 14px;border-radius:10px;cursor:pointer;transition:.2s}
+.filters button:hover{color:var(--text)}
+.filters button.on{background:var(--text);color:var(--bg)}
+
+/* project cards */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s,opacity .3s}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--accent-2) 12%,transparent),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover::before{opacity:1}
+.proj{padding:30px;display:flex;flex-direction:column;cursor:pointer}
+.proj:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
+.proj.hide{display:none}
+.ptop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.badge{font:600 11px "JetBrains Mono",monospace;padding:5px 10px;border-radius:8px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-line);white-space:nowrap}
+.badge.work{background:var(--hot-soft);color:var(--hot);border-color:var(--hot-line)}
+.proj h3{font-size:25px;letter-spacing:-.025em;line-height:1.2;font-weight:800}
+.proj .short{color:var(--muted);font-size:15px;margin:10px 0 20px}
+.flow{background:var(--surface-2);border:1px solid var(--border);border-radius:16px;padding:18px 12px;display:flex;align-items:center}
+.flow::-webkit-scrollbar{display:none}
+.node{flex:1 1 0;min-width:0;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 5px;text-align:center;overflow-wrap:anywhere}
+.node b{display:block;font:700 10px "JetBrains Mono",monospace;line-height:1.3}
+.node span{display:block;font:400 9px "JetBrains Mono",monospace;color:var(--faint);margin-top:3px;line-height:1.3}
+.node.hot{border-color:var(--hot);background:var(--hot-soft)}
+.node.hot b{color:var(--hot)}
+.node.end{background:var(--text);border-color:var(--text)}
+.node.end b{color:var(--bg)}
+.node.end span{color:var(--accent-2)}
+.arrow{flex:0 0 12px;height:1.5px;background:var(--faint);position:relative;margin:0 3px}
+.arrow::after{content:"";position:absolute;right:-1px;top:-3.5px;border:4px solid transparent;border-left:5px solid var(--faint);border-right:0}
+.pm{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0;padding-top:20px;border-top:1px solid var(--border)}
+.pm .n{font:700 20px "JetBrains Mono",monospace;letter-spacing:-.02em}
+.pm p{font-size:11.5px;color:var(--muted);font-family:"JetBrains Mono",monospace;line-height:1.4;margin-top:3px}
+.pact{display:flex;gap:10px;margin-top:auto}
+.explore{flex:1;display:flex;justify-content:space-between;align-items:center;font:600 13px "JetBrains Mono",monospace;padding:13px 18px;border-radius:99px;border:1px solid var(--border);background:var(--surface);cursor:pointer;color:var(--text);transition:.2s}
+.explore:hover{border-color:var(--text);background:var(--text);color:var(--bg)}
+.explore svg{width:16px;height:16px;transition:transform .2s}
+.explore:hover svg{transform:translateX(4px)}
+.gh{width:46px;height:46px;border-radius:50%}
 
 /* experience */
-.exp{padding:32px;display:grid;grid-template-columns:220px 1fr;gap:32px}
-.exp-meta .mono{font-size:12px;color:var(--faint)}
-.exp-meta h3{font-size:20px;margin:6px 0 2px}
-.exp-meta p{color:var(--muted);font-size:14px}
-.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:11px;padding:4px 10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border);color:var(--muted);margin:0 6px 6px 0}
-.stream{padding:20px 0;border-top:1px dashed var(--border)}
-.stream:first-child{border-top:0;padding-top:0}
-.stream h4{font-size:16px;margin-bottom:8px}
-.stream ul{padding-left:18px;color:var(--muted);font-size:15px}
-.stream li{margin:4px 0}
-.stream li b{color:var(--text)}
-
-/* projects */
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-.proj{padding:28px;display:flex;flex-direction:column;cursor:pointer;transition:transform .25s,box-shadow .25s,border-color .25s;position:relative;overflow:hidden}
-.proj:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--accent-line)}
-.proj.feature{grid-column:span 2}
-.proj-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
-.badge{font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;padding:5px 10px;border-radius:8px;background:var(--accent-soft);color:var(--accent-2);white-space:nowrap}
-.proj h3{font-size:22px;letter-spacing:-.02em;line-height:1.25}
-.proj p{color:var(--muted);margin:10px 0 18px}
-.metrics{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
-.metric{padding:10px 14px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border)}
-.metric b{display:block;font-size:18px;letter-spacing:-.02em}
-.metric span{font-size:12px;color:var(--muted)}
-.proj-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.more{font-weight:700;font-size:14px;color:var(--accent);display:inline-flex;gap:6px;align-items:center}
-.proj:hover .more svg{transform:translateX(4px)}
-.more svg{transition:transform .2s}
-
-/* modal */
-.modal-bg{position:fixed;inset:0;background:rgba(8,12,18,.55);backdrop-filter:blur(4px);z-index:100;display:none;align-items:flex-start;justify-content:center;padding:40px 16px;overflow-y:auto}
-.modal-bg.open{display:flex;animation:fade .2s}
-@keyframes fade{from{opacity:0}to{opacity:1}}
-.modal{background:var(--surface);border:1px solid var(--border);border-radius:24px;max-width:880px;width:100%;box-shadow:var(--shadow-lg);animation:rise .3s cubic-bezier(.2,.8,.2,1)}
-@keyframes rise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
-.modal-head{padding:32px 32px 24px;border-bottom:1px solid var(--border);position:relative}
-.modal-head h3{font-size:clamp(22px,3vw,30px);letter-spacing:-.025em;line-height:1.2;margin:10px 48px 10px 0}
-.modal-head p{color:var(--muted)}
-.close{position:absolute;top:24px;right:24px}
-.modal-body{padding:28px 32px 36px}
-.mb-sec{margin-bottom:30px}
-.mb-sec h4{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:12px;font-weight:600}
-.mb-sec>p{color:var(--muted)}
-.pipeline{display:flex;flex-direction:column;gap:0}
-.stage{display:grid;grid-template-columns:40px 1fr;gap:16px;position:relative;padding-bottom:18px}
-.stage:not(:last-child)::before{content:"";position:absolute;left:19px;top:40px;bottom:0;width:2px;background:linear-gradient(var(--accent-line),var(--border))}
-.stage-n{width:40px;height:40px;border-radius:12px;background:var(--accent-soft);color:var(--accent-2);font-family:"IBM Plex Mono",monospace;font-weight:600;display:grid;place-items:center;font-size:14px;border:1px solid var(--accent-line)}
-.stage h5{font-size:15px;margin:8px 0 4px}
-.stage p{color:var(--muted);font-size:14px}
-.cs{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:12px}
-.cs>div{padding:16px 18px}
-.cs .c{background:var(--warn-soft)}
-.cs .s{background:var(--accent-soft)}
-.cs .lbl{font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px;display:block}
-.cs .c .lbl{color:var(--warn)}
-.cs .s .lbl{color:var(--accent-2)}
-.cs b{display:block;margin-bottom:4px;font-size:15px}
-.cs p{font-size:14px;color:var(--muted)}
-.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
-
-/* skills */
-.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.sk{padding:24px}
-.sk h3{font-size:16px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
-.sk-ic{width:32px;height:32px;border-radius:10px;background:var(--accent-soft);color:var(--accent-2);display:grid;place-items:center}
+.exp{padding:34px;display:grid;grid-template-columns:260px 1fr;gap:36px}
+.exp .meta .mono{font-size:12px;color:var(--faint)}
+.exp h3{font-size:28px;letter-spacing:-.03em;margin:6px 0 2px}
+.exp .role{color:var(--muted);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.chip{font:500 11.5px "JetBrains Mono",monospace;padding:5px 10px;border-radius:8px;background:var(--surface-2);border:1px solid var(--border);color:var(--muted);transition:.2s}
+.chip:hover{color:var(--accent);border-color:var(--accent-line)}
+.stream{padding:0 0 22px;margin-bottom:22px;border-bottom:1px dashed var(--border)}
+.stream:last-of-type{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.stream h4{font-size:16px;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.stream h4::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--accent);transform:rotate(45deg)}
+.stream li{list-style:none;position:relative;padding-left:22px;color:var(--muted);font-size:15px;margin:7px 0}
+.stream li::before{content:"▹";position:absolute;left:2px;color:var(--accent)}
+.stream li b{color:var(--text);font-weight:600}
+details.ctx{margin-top:22px;border:1px solid var(--border);border-radius:14px;background:var(--surface-2);padding:14px 18px}
+details.ctx summary{cursor:pointer;font:600 12px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);list-style:none}
+details.ctx summary::-webkit-details-marker{display:none}
+details.ctx summary::after{content:" +"}
+details.ctx[open] summary::after{content:" −"}
+details.ctx p{color:var(--muted);font-size:14.5px;margin-top:10px}
 
 /* about */
-.about{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}
-.about .card{padding:28px}
-.about h3{font-size:18px;margin-bottom:12px}
-.list{list-style:none}
-.list li{padding:12px 0;border-top:1px solid var(--border);display:flex;justify-content:space-between;gap:16px;font-size:15px}
-.list li:first-child{border-top:0;padding-top:0}
-.list span{color:var(--muted)}
+.about{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;align-items:start}
+.story{padding:36px}
+.story p{font-size:17px;color:var(--muted);margin-bottom:18px;line-height:1.75}
+.story b{color:var(--text);font-weight:600}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.side{display:flex;flex-direction:column;gap:18px}
+.principle{padding:22px 24px}
+.principle .k{font:700 12px "JetBrains Mono",monospace;color:var(--hot);letter-spacing:.06em}
+.principle h4{font-size:17px;margin:6px 0 4px;letter-spacing:-.01em}
+.principle p{font-size:14px;color:var(--muted)}
+.toolbox{padding:24px}
+.toolbox h4{font:600 12px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin:16px 0 8px}
+.toolbox h4:first-child{margin-top:0}
+.toolbox .chips{margin-top:0}
 
 /* contact */
-.contact{text-align:center;padding:64px 28px;background:linear-gradient(135deg,var(--surface),var(--accent-soft))}
-.contact h2{max-width:640px;margin:10px auto 14px}
-.contact p{color:var(--muted);max-width:520px;margin:0 auto 28px}
-.contact .cta{justify-content:center}
-footer{padding:32px 0;color:var(--faint);font-size:13px;text-align:center}
+.contact{margin-top:40px;padding:64px 48px;text-align:center;background:var(--text);color:var(--bg);border-color:var(--text)}
+.contact h2{color:var(--bg);margin-bottom:14px}
+.contact p{color:color-mix(in srgb,var(--bg) 70%,transparent);max-width:560px;margin:0 auto 30px;font-size:17px}
+.contact .btn{background:transparent;color:var(--bg);border-color:color-mix(in srgb,var(--bg) 25%,transparent)}
+.contact .btn:hover{background:var(--bg);color:var(--text)}
+.contact .btn.primary{background:var(--accent-2);border-color:var(--accent-2);color:#04201c}
+footer{padding:40px 0 50px;text-align:center;color:var(--faint);font-size:13px}
+
+/* modal */
+.overlay{position:fixed;inset:0;background:rgba(5,10,9,.55);backdrop-filter:blur(6px);z-index:80;display:flex;justify-content:center;align-items:flex-start;padding:40px 16px;overflow-y:auto;opacity:0;pointer-events:none;transition:opacity .25s}
+.overlay.open{opacity:1;pointer-events:auto}
+.modal{background:var(--surface);border:1px solid var(--border);border-radius:26px;max-width:860px;width:100%;box-shadow:var(--shadow-lg);transform:translateY(24px) scale(.98);transition:transform .3s}
+.overlay.open .modal{transform:none}
+.mh{padding:34px 36px 26px;border-bottom:1px solid var(--border);position:relative}
+.mh h3{font-size:30px;letter-spacing:-.03em;line-height:1.15;margin:12px 50px 12px 0}
+.mh .close{position:absolute;top:26px;right:26px}
+.mb{padding:28px 36px 36px}
+.mb h5{font:600 12px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin:28px 0 12px}
+.mb h5:first-child{margin-top:0}
+.mb>p{font-size:16px;color:var(--muted)}
+.step{display:grid;grid-template-columns:42px 1fr;gap:16px;padding-bottom:18px;position:relative}
+.step:not(:last-child)::after{content:"";position:absolute;left:20px;top:40px;bottom:2px;width:2px;background:var(--accent-line)}
+.step .no{width:42px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font:700 13px "JetBrains Mono",monospace;border:1px solid var(--accent-line)}
+.step b{display:block;font-size:15px}
+.step p{font-size:14.5px;color:var(--muted)}
+.chal{border:1px solid var(--border);border-radius:16px;padding:18px 20px;margin-bottom:12px;background:var(--surface-2)}
+.chal b{display:block;font-size:15px;margin-bottom:6px}
+.chal p{font-size:14px;color:var(--muted)}
+.chal p.fix{color:var(--text);margin-top:8px;padding-left:12px;border-left:3px solid var(--accent)}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.res div{border:1px solid var(--border);border-radius:14px;padding:14px 16px}
+.res .n{font:700 20px "JetBrains Mono",monospace;color:var(--accent)}
+.res p{font-size:12.5px;color:var(--muted);margin-top:2px}
 
 /* reveal */
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none;transition:none}.dot{animation:none}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 
-@media (max-width:900px){
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .grid,.skills,.about{grid-template-columns:1fr}
-  .proj.feature{grid-column:auto}
-  .exp{grid-template-columns:1fr;gap:16px;padding:24px}
-  .cs{grid-template-columns:1fr}
+@media (max-width:980px){
+  .stats{grid-template-columns:1fr 1fr}
+  .grid{grid-template-columns:1fr}
+  .exp{grid-template-columns:1fr;gap:22px}
+  .about{grid-template-columns:1fr}
+  .links a.l,.status{display:none}
+  .menu{display:grid}
+  .links.open{position:absolute;top:68px;left:0;right:0;background:var(--surface);border-bottom:1px solid var(--border);flex-direction:column;align-items:stretch;padding:12px 20px;display:flex}
+  .links.open a.l{display:block}
 }
-@media (max-width:720px){
-  .wrap{padding:0 16px}
-  .nav-links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;background:var(--surface);border-bottom:1px solid var(--border);padding:12px 16px;align-items:stretch}
-  .nav-links.open{display:flex}
-  .menu-btn{display:grid}
-  .hero{padding:56px 0 32px}
-  section{padding:52px 0}
-  .proj,.modal-head,.modal-body{padding:22px}
-  .stat b{font-size:24px}
+@media (max-width:560px){
+  .wrap{padding:0 18px}
+  .nav-in{gap:10px}
+  .hero{padding-top:56px}
+  .stats{grid-template-columns:1fr}
+  .proj,.exp,.story{padding:22px}
+  .pm{gap:8px}
+  .pm .n{font-size:16px}
+  .contact{padding:44px 22px}
+  .mh,.mb{padding-left:22px;padding-right:22px}
+  .nav-res{display:none}
+  .ptop{flex-direction:column-reverse}
+  .flow{flex-direction:column;align-items:stretch;padding:14px}
+  .node{flex:none;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;padding:8px 12px}
+  .node span{margin-top:0;text-align:right}
+  .arrow{flex:0 0 12px;width:1.5px;height:12px;align-self:center;margin:2px 0}
+  .arrow::after{top:auto;bottom:-2px;right:-3.5px;border:4px solid transparent;border-top:5px solid var(--faint);border-bottom:0}
 }
 </style>
 </head>
 <body>
+<div id="progress"></div>
 
 <nav id="nav">
   <div class="wrap nav-in">
-    <a href="#top" class="logo"><span class="logo-mark">VP</span><span>Vivekvardhan</span></a>
-    <div style="display:flex;gap:8px;align-items:center">
-      <div class="nav-links" id="links">
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-      </div>
-      <button class="icon-btn" id="theme" aria-label="Toggle dark mode">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-      </button>
-      <button class="icon-btn menu-btn" id="menu" aria-label="Open menu">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
+    <a href="#top" class="logo"><b>VP</b>vivekvardhan</a>
+    <span class="status"><span class="dot"></span>Open to AI / ML roles</span>
+    <div class="links" id="links">
+      <a class="l" href="#projects">Projects</a>
+      <a class="l" href="#experience">Experience</a>
+      <a class="l" href="#about">About</a>
+      <a class="l" href="#contact">Contact</a>
     </div>
+    <a class="btn sm nav-res" href="resume.pdf" target="_blank" rel="noopener">Resume ↓</a>
+    <a class="icon-btn" href="https://github.com/vivek9721-bs" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.2-3.1-.1-.4-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 4.7 18 5 18 5c.6 1.6.2 2.8.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></a>
+    <a class="icon-btn" href="https://www.linkedin.com/in/vivekvardhan-panchala-b396532a6" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></a>
+    <button class="icon-btn" id="theme" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    <button class="icon-btn menu" id="menu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </nav>
 
 <header class="hero" id="top">
-  <div class="wrap">
-    <span class="pill reveal"><span class="dot"></span><span class="mono">Open to full-time roles · 2027</span></span>
-    <h1 class="reveal">I build AI that turns <span class="hl">messy documents and data</span> into decisions lenders can trust.</h1>
-    <p class="lead reveal">Final-year B.E. Electronics &amp; Instrumentation at BITS Pilani, Hyderabad. At FinVij I fine-tuned a vision-language model for KYC documents, shipped a CPU-only OCR pipeline, and built a credit default scorecard on 4.4M+ bureau records. On my own, I build AI tools for lenders that show their evidence.</p>
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="wrap" style="position:relative">
+    <div class="term reveal" aria-hidden="true"><div class="bar"><i></i><i></i><i></i>~/nbfc-guidance-tracker</div><pre><span class="c">$</span> python evaluate.py <span class="c">--questions 60</span>
+<span class="c">method    hit@1   hit@5   MRR</span>
+bm25      0.533   0.817   0.657
+dense     0.467   0.683   0.572
+<span class="k">hybrid    0.633   0.817   0.707</span>  <span class="k">✓</span>
+
+<span class="c">$</span> python extract.py
+guidance targets      <span class="w">54</span>
+quotes verified       <span class="k">54 / 54</span>
+hallucinated quotes   <span class="o">0</span>
+<span class="c">$</span> <span class="caret" style="height:13px;vertical-align:-2px"></span></pre></div>
+    <span class="eyebrow reveal"><i></i>AI Engineer · Applied ML · LLM Systems</span>
+    <h1 class="reveal">Vivekvardhan<br>Panchala</h1>
+    <p class="tagline reveal"><span class="g">Building AI that shows its evidence:</span><br><span class="rotor" id="rotor">hybrid RAG</span><span class="caret"></span></p>
+    <p class="lead reveal">Final-year B.E. at BITS Pilani. I build AI for decisions where a wrong answer is expensive, and <b>I measure it before I trust it</b>: retrieval that cites the exact sentence, vision models fine-tuned on messy real-world documents, and ML models that can explain every decision.</p>
     <div class="cta reveal">
-      <a href="#projects" class="btn btn-primary">See my work
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a href="resume.pdf" class="btn" target="_blank" rel="noopener">Download résumé</a>
-      <a href="#contact" class="btn">Get in touch</a>
+      <a class="btn primary" href="#projects">Explore projects <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+      <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Resume ↓</a>
+      <a class="icon-btn" style="width:46px;height:46px" href="mailto:panchalavivek39@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
     </div>
     <div class="stats">
-      <div class="stat reveal"><span class="mono">Doc AI</span><b>98.7%</b><span>field accuracy on KYC documents</span></div>
-      <div class="stat reveal"><span class="mono">Trust</span><b>0</b><span>hallucinated values in evaluation</span></div>
-      <div class="stat reveal"><span class="mono">Credit risk</span><b>4.4M+</b><span>bureau records modelled</span></div>
-      <div class="stat reveal"><span class="mono">Impact</span><b>15×</b><span>default-rate spread, riskiest vs safest decile</span></div>
+      <div class="stat reveal"><div class="n" data-count="0.707" data-dec="3">0.707</div><h4>Hybrid retrieval MRR</h4><p>BM25 + embeddings fused with RRF over 3 years of earnings calls. Beat either method alone.</p></div>
+      <div class="stat reveal"><div class="n hot" data-count="97.0" data-dec="1" data-suf="%">97.0%</div><h4>Fine-tuned VLM field accuracy</h4><p>Qwen3-VL on 200 unseen KYC documents, with 0 invented values.</p></div>
+      <div class="stat reveal"><div class="n">0 / 54</div><h4>Unverified LLM quotes</h4><p>Every quote an LLM extracted was checked against the source text before use.</p></div>
+      <div class="stat reveal"><div class="n hot" data-count="0.024" data-dec="3">0.024</div><h4>Gini cost of explainability</h4><p>A fully explainable scorecard vs a LightGBM black box on 307K loans.</p></div>
     </div>
   </div>
 </header>
 
-<section id="experience">
+<section id="projects">
   <div class="wrap">
-    <span class="eyebrow">Experience</span>
-    <h2>Where I've shipped</h2>
-    <p class="sub">Six months inside a lending-tech team, building AI that has to be right, not just impressive.</p>
-    <div class="card exp reveal">
-      <div class="exp-meta">
-        <span class="mono">Jul 2026 – Dec 2026</span>
-        <h3>FinVij</h3>
-        <p>AI/ML Intern · Practice School II</p>
-        <div style="margin-top:14px">
-          <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">QLoRA</span><span class="tag">Ollama</span><span class="tag">RapidOCR</span><span class="tag">OpenCV</span><span class="tag">Pandas</span>
-        </div>
-      </div>
-      <div>
-        <div class="stream">
-          <h4>Document Parser: KYC &amp; business document intelligence</h4>
-          <ul>
-            <li>Fine-tuned <b>Qwen3-VL 4B</b> with QLoRA and served it in-house: <b>98.7% field accuracy, zero hallucinated values</b> on PAN, Aadhaar and Driving Licence.</li>
-            <li>Built a <b>CPU-only, model-free</b> reader (RapidOCR + rules) for GST, Incorporation, Payslip and Udyam documents: <b>100%</b> on GST, <b>97%</b> on Incorporation certificates.</li>
-            <li>Designed accept / review / reject routing so only uncertain documents reach a human reviewer.</li>
-          </ul>
-        </div>
-        <div class="stream">
-          <h4>Credit Risk Scorecard: 18-month default prediction</h4>
-          <ul>
-            <li>Built on the company's in-house modelling platform from <b>4.4M+ bureau tradelines</b> and <b>1.1M monthly repayment rows</b>.</li>
-            <li>Caught 3 leaking features that inflated accuracy; final model <b>Gini 0.44, AUC 0.72</b>.</li>
-            <li>Declining the riskiest 30% of applicants cuts the approved bad rate from <b>3.81% to 2.21%</b>.</li>
-          </ul>
-        </div>
+    <div class="head">
+      <div><span class="kicker">Projects</span><h2>Things I've built</h2><p class="sub">Each one is measured on data it never saw. Open any card for the architecture, what broke, and how I fixed it.</p></div>
+      <div class="filters" id="filters">
+        <button class="on" data-f="all">All</button>
+        <button data-f="llm">LLMs &amp; RAG</button>
+        <button data-f="credit">Credit risk</button>
+        <button data-f="docai">Document AI</button>
       </div>
     </div>
-  </div>
-</section>
-
-<section id="projects" style="padding-top:24px">
-  <div class="wrap">
-    <span class="eyebrow">Projects</span>
-    <h2>Selected work</h2>
-    <p class="sub">Click any project for the full story: the problem, how it works, and what broke along the way.</p>
     <div class="grid" id="grid"></div>
   </div>
 </section>
 
-<section id="skills" style="padding-top:24px">
+<section id="experience">
   <div class="wrap">
-    <span class="eyebrow">Toolkit</span>
-    <h2>Skills</h2>
-    <p class="sub">What I reach for, grouped by the kind of problem it solves.</p>
-    <div class="skills">
-      <div class="card sk reveal"><h3><span class="sk-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></span>AI / ML</h3>
-        <span class="tag">Machine Learning</span><span class="tag">Deep Learning</span><span class="tag">Vision-Language Models</span><span class="tag">QLoRA Fine-tuning</span><span class="tag">Quantization</span><span class="tag">RAG</span><span class="tag">Hybrid Search (BM25 + Embeddings)</span><span class="tag">LightGBM</span><span class="tag">SHAP</span><span class="tag">Computer Vision (OpenCV)</span><span class="tag">OCR</span><span class="tag">ONNX Runtime</span><span class="tag">Hugging Face</span><span class="tag">Ollama</span><span class="tag">LLM APIs</span></div>
-      <div class="card sk reveal"><h3><span class="sk-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>Data &amp; Credit Risk</h3>
-        <span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">SQL</span><span class="tag">Excel</span><span class="tag">Vintage Analysis</span><span class="tag">Roll Rates</span><span class="tag">Scorecards</span><span class="tag">WoE / IV</span><span class="tag">Gini · KS · AUC</span><span class="tag">Leakage Detection</span></div>
-      <div class="card sk reveal"><h3><span class="sk-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/></svg></span>Engineering &amp; Hardware</h3>
-        <span class="tag">FastAPI</span><span class="tag">Streamlit</span><span class="tag">REST APIs</span><span class="tag">Git</span><span class="tag">C / C++</span><span class="tag">DSA</span><span class="tag">MATLAB</span><span class="tag">LTspice</span></div>
+    <span class="kicker">Experience</span><h2>Where I've worked</h2>
+    <p class="sub" style="margin-bottom:34px">Six months in a lending-tech team, on systems real loan officers use.</p>
+    <div class="card exp reveal">
+      <div class="meta">
+        <span class="mono">Jul 2026 – Dec 2026 · Hyderabad</span>
+        <h3>FinVij</h3>
+        <p class="role">AI / ML Intern · Practice School II</p>
+        <div class="chips"><span class="chip">Qwen3-VL</span><span class="chip">QLoRA</span><span class="chip">RapidOCR</span><span class="chip">FastAPI</span><span class="chip">OpenCV</span><span class="chip">Pandas</span><span class="chip">Scorecards</span></div>
+      </div>
+      <div>
+        <div class="stream">
+          <h4>Document AI for KYC and business documents</h4>
+          <ul>
+            <li>Worked on a fine-tuned <b>Qwen3-VL 4B</b> vision-language model (QLoRA) that reads PAN, Aadhaar and driving licences into validated JSON. I stress-tested it on real documents and wrote the correction data for retraining.</li>
+            <li>The retrained model reached <b>97.0% field accuracy on 200 unseen documents</b> (from 94.8%), halving wrong values, with <b>0 invented values</b>.</li>
+            <li>Worked on a <b>CPU-only</b> RapidOCR + rules reader for GST, incorporation and payslip documents: native PDFs in <b>under 0.5 s</b>, 100% on the latest GST test set.</li>
+          </ul>
+        </div>
+        <div class="stream">
+          <h4>Credit risk: 18-month application scorecard</h4>
+          <ul>
+            <li>Built a default model from <b>4.4M bureau records</b> and <b>1.1M monthly repayment rows</b>: vintage curves, roll rates (95.4% of 90+ DPD loans never recover), 194 → 19 features.</li>
+            <li>Caught <b>3 leaking features</b> that inflated Gini from 0.44 to 0.56. Final test Gini <b>0.44</b>. Declining the riskiest 30% cuts the approved bad rate <b>3.81% → 2.21%</b>.</li>
+            <li>Audited the modelling platform and reported <b>10 defects</b> with evidence, including a join that matched 15 rows instead of 50,631.</li>
+          </ul>
+        </div>
+        <div class="stream">
+          <h4>AI underwriting review</h4>
+          <ul>
+            <li>Validated AI-generated SME credit memos value by value against source data. Found borrowed money counted as income, which turned one recommendation from approve into reject.</li>
+          </ul>
+        </div>
+        <details class="ctx"><summary>Engineering context</summary>
+          <p>The most useful lesson came from a silent failure. The document model started returning empty Aadhaar addresses with no error at all. The production prompt had grown to about 7,000 characters, while the model was trained on 394. Putting the training prompt back recovered every missing address. Since then, I keep inference identical to training, and I trust measurements over impressions.</p>
+        </details>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="about" style="padding-top:24px">
+<section id="about">
   <div class="wrap">
-    <span class="eyebrow">About</span>
-    <h2>Beyond the code</h2>
-    <p class="sub">An instrumentation engineer by training: I care about measuring things properly, whether that's a sensor signal or a model's error rate.</p>
-    <div class="about">
-      <div class="card reveal">
-        <h3>Education</h3>
-        <ul class="list">
-          <li><div><b>BITS Pilani, Hyderabad Campus</b><br><span>B.E. Electronics &amp; Instrumentation</span></div><span class="mono">2023 – 2027</span></li>
-          <li><div><b>Relevant coursework</b><br><span>Machine Learning · Artificial Intelligence · Data Structures &amp; Algorithms · Probability &amp; Statistics · Signals &amp; Systems · Microprocessors &amp; Interfacing · Control Systems · Principles of Management</span></div></li>
-        </ul>
+    <span class="kicker">About</span><h2>How I think about AI</h2>
+    <div class="about" style="margin-top:30px">
+      <div class="card story reveal">
+        <p>I'm a final-year Electronics &amp; Instrumentation student at BITS Pilani, Hyderabad. Instrumentation drills one habit into you: <b>a reading is only as good as the way you measured it.</b> I bring that to AI. Before I trust a system, I want its numbers on data it has never seen: hit@k and MRR for retrieval, field-level accuracy for extraction, Gini, calibration and stability for risk models.</p>
+        <p>The through-line in my work isn't the domain. Earnings calls, ID documents and loan applications are very different worlds. It's one question asked in each of them: <b>can the system show why?</b> An answer should point to the sentence it came from. A rejected applicant should get their real reasons. A document reader should say "I'm not sure" and hand off to a person instead of guessing. So I use the LLM for what it does well, reading and writing language, and wrap it in deterministic code that checks everything it produces.</p>
+        <p>Some of my favourite results are the uncomfortable ones. A model's Gini dropped from 0.56 to 0.44 once I removed leaking features. A fairness audit showed age still drove approvals, even though age wasn't an input. A reject-inference experiment showed the textbook fix changed nothing. <b>I'd rather report the honest number than the impressive one.</b></p>
+        <div class="facts"><span class="chip">BITS Pilani · Class of 2027</span><span class="chip">B.E. Electronics &amp; Instrumentation</span><span class="chip">Hyderabad, India</span></div>
       </div>
-      <div class="card reveal">
-        <h3>Leadership &amp; activities</h3>
-        <ul class="list">
-          <li><span><b style="color:var(--text)">Traders Club</b> · market simulations &amp; strategy sessions</span></li>
-          <li><span><b style="color:var(--text)">E-Cell</b> · organizing team, Launchpad '24</span></li>
-          <li><span><b style="color:var(--text)">Pearl</b> · Department of Publicity, pitched the fest across Hyderabad colleges</span></li>
-          <li><span><b style="color:var(--text)">Carrom</b> · 1st at Inter-BITS 2026, 2nd at Arena &amp; Spree</span></li>
-        </ul>
+      <div class="side">
+        <div class="card principle reveal"><span class="k">01 / MEASURE</span><h4>Evaluate on unseen data</h4><p>Benchmarks I build myself: held-out documents, paraphrased questions, out-of-sample loans.</p></div>
+        <div class="card principle reveal"><span class="k">02 / GROUND</span><h4>Every claim has a source</h4><p>Quotes verified against the text, reasons traced to model points, evidence limited by date.</p></div>
+        <div class="card principle reveal"><span class="k">03 / FAIL SAFE</span><h4>Unsure goes to a human</h4><p>Accept / review / reject routing and template fallbacks: an honest blank beats a confident error.</p></div>
+        <div class="card toolbox reveal">
+          <h4>LLMs &amp; retrieval</h4><div class="chips"><span class="chip">RAG</span><span class="chip">BM25</span><span class="chip">Embeddings</span><span class="chip">RRF</span><span class="chip">Gemini</span><span class="chip">Pydantic</span><span class="chip">Ollama</span></div>
+          <h4>ML &amp; vision</h4><div class="chips"><span class="chip">LightGBM</span><span class="chip">SHAP</span><span class="chip">scikit-learn</span><span class="chip">QLoRA</span><span class="chip">Qwen3-VL</span><span class="chip">OpenCV</span><span class="chip">RapidOCR</span><span class="chip">ONNX</span></div>
+          <h4>Credit risk</h4><div class="chips"><span class="chip">Scorecards</span><span class="chip">WoE / IV</span><span class="chip">Vintage</span><span class="chip">Roll rates</span><span class="chip">PSI</span><span class="chip">Reject inference</span></div>
+          <h4>Engineering</h4><div class="chips"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">FastAPI</span><span class="chip">Streamlit</span><span class="chip">Pandas</span><span class="chip">Git</span><span class="chip">C / C++</span></div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="contact" style="padding-top:24px">
+<section id="contact">
   <div class="wrap">
     <div class="card contact reveal">
-      <span class="eyebrow">Contact</span>
-      <h2>Let's build something that holds up in production.</h2>
-      <p>Open to roles in applied AI, data science and AI-led consulting. The fastest way to reach me is email.</p>
-      <div class="cta">
-        <a href="mailto:panchalavivek39@gmail.com" class="btn btn-primary">Email me</a>
-        <a href="https://www.linkedin.com/in/vivekvardhan-panchala-b396532a6" class="btn" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/vivek9721-bs" class="btn" target="_blank" rel="noopener">GitHub</a>
+      <span class="kicker" style="color:var(--accent-2)">Contact</span>
+      <h2>Let's build AI that holds up.</h2>
+      <p>Open to AI / ML engineering roles, applied ML in fintech, and interesting problems where being right matters.</p>
+      <div class="cta" style="justify-content:center">
+        <a class="btn primary" href="mailto:panchalavivek39@gmail.com">Email me ↗</a>
+        <a class="btn" href="https://www.linkedin.com/in/vivekvardhan-panchala-b396532a6" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn" href="https://github.com/vivek9721-bs" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Resume ↓</a>
       </div>
     </div>
   </div>
 </section>
 
-<footer><div class="wrap">© 2026 Vivekvardhan Panchala · Built from scratch, no template.</div></footer>
+<footer>© 2026 Vivekvardhan Panchala · Hand-built in HTML, CSS and JavaScript</footer>
 
-<div class="modal-bg" id="modalBg" role="dialog" aria-modal="true">
-  <div class="modal" id="modal"></div>
-</div>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true"><div class="modal" id="modal"></div></div>
 
 <script>
+const GH='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.2-3.1-.1-.4-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 4.7 18 5 18 5c.6 1.6.2 2.8.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>';
+const ARR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
 const PROJECTS = [
 {
-  id:"docparser", feature:true, badge:"FinVij · Production",
-  title:"Document Parser: KYC & Business Document Intelligence",
-  short:"Reads Indian identity and business documents into validated JSON. A fine-tuned vision model for ID cards, and a CPU-only OCR engine for everything else.",
-  tags:["Qwen3-VL 4B","QLoRA","Ollama","FastAPI","RapidOCR","ONNX Runtime","OpenCV"],
-  metrics:[["98.7%","field accuracy (v1 model)"],["0","hallucinated values"],["100%","GST certificates (v2)"],["<0.5s","native PDFs, no model"]],
-  problem:"Lenders collect PAN, Aadhaar, Driving Licence, GST and payslip documents for every loan. Typing them in by hand is slow and error-prone, but an AI that guesses is worse: a wrong PAN number in a loan file is far more costly than a blank field that a person fills in. The rule I designed around: a wrong value is worse than a missing one.",
+  id:"guidance", cats:["llm"], badge:"Personal · RAG", link:"https://github.com/vivek9721-bs/nbfc-guidance-tracker",
+  title:"Did Management Deliver?",
+  short:"A hybrid RAG system that pulls every numeric promise out of 3 years of Bajaj Finance earnings calls and checks each one against later results, with zero hallucinated quotes.",
+  flow:[["Call PDFs","10 calls"],["BM25 + BGE","776 chunks"],["Hybrid RRF","k = 60",1],["Gemini + verifier","54 / 54 quotes"],["Verdict","+ evidence",2]],
+  metrics:[["0.707","hybrid MRR"],["0 / 54","unverified quotes"],["11 / 12","promises kept"]],
+  tags:["RAG","BM25","BGE embeddings","RRF","Gemini","Pydantic","Streamlit"],
+  problem:"On earnings calls, lenders give explicit targets like 'AUM growth of 26% to 28%' or 'credit cost of 175 to 185 bps'. Almost nobody checks them systematically, and an LLM asked to do it will happily invent quotes and mix up years. The goal: an auditable checker where every verdict links to real words from a real call, and that says 'not enough evidence' instead of guessing.",
   pipeline:[
-    ["Intake & routing","Detects whether a PDF is born-digital (read its text directly) or scanned/photographed (needs vision)."],
-    ["Image quality checks","OpenCV checks blur, noise, brightness and skew, and uses contour detection to catch cropped or partial documents. Adaptive preprocessing (light / full / aggressive) is applied based on quality."],
-    ["Extraction","v1: a fine-tuned Qwen3-VL 4B vision-language model (QLoRA, quantized to Q5) served via Ollama. v2: RapidOCR (PaddleOCR models on ONNX Runtime, CPU only) plus position and pattern rules."],
-    ["Validation & auto-correction","Regex and format checks per field, the Verhoeff checksum for Aadhaar numbers, and fixes for common OCR slips (O→0, I→1, date formats)."],
-    ["Decision","Multi-factor confidence (completeness, validation, consistency, image quality) routes every document to accept, review or reject, so humans only see the uncertain ones."]
-  ],
-  challenges:[
-    ["Long prompts were silently killing extraction","Production prompts had grown to ~7,000 characters for Aadhaar while the model was fine-tuned on ~394. The address field came back empty on 4 of 7 clear documents, with no error.","Aligned production prompts with the training prompt. Aadhaar address recall went from 3/7 to 7/7 and overall field accuracy from 94.8% to 98.7%."],
-    ["GPU cost for every document","Running a vision model for every payslip and certificate needs a GPU and takes 6–20 seconds per document.","Built a model-free v2 reader on RapidOCR that runs on an ordinary CPU. Native PDFs are read straight from their text in under half a second."],
-    ["Payslip totals that look right by coincidence","OCR can misread a number in a way that still looks plausible.","Cross-checked gross − deductions = net, and re-read the totals row at 2× resolution whenever the maths fails."]
-  ],
-  results:[["98.7%","field accuracy, PAN/Aadhaar/DL (v1)"],["0","hallucinated values in evaluation"],["100%","GST certificates, 56/56 (v2)"],["97%","Incorporation certificates, 109/112 (v2)"],["92%","scanned payslips (v2)"]]
-},
-{
-  id:"scorecard", badge:"FinVij · Credit Risk",
-  title:"Credit Risk Scorecard: 18-Month Default Prediction",
-  short:"Predicts which borrowers will reach 90+ days past due within 18 months, built on the company's in-house modelling platform.",
-  tags:["Python","Pandas","Scorecards","WoE / IV","Vintage Analysis","Excel"],
-  metrics:[["0.44","test Gini"],["15×","risk spread by decile"],["3.81→2.21%","approved bad rate"]],
-  problem:"A lender wants to know, at the moment of application, how likely a borrower is to stop paying. The data was 4.4M bureau tradelines, 1.25M credit enquiries, 495K applications and 1.1M monthly repayment rows. The hard part isn't fitting a model; it's making the right decisions about what 'bad' means and making sure the model can't see the future.",
-  pipeline:[
-    ["Prove the data split","Showed that 99.2% of bureau payment history ends before the application date, so the inputs can't contain the outcome."],
-    ["Define 'bad' with roll rates","Once a loan hits 90+ days past due, 95.4% stay there and only 1.8% recover. So 90+ DPD became the target."],
-    ["Choose the window with vintage analysis","Default curves never flattened, so the textbook rule gave no answer. Chose 18 months because it gave enough bad loans to model (1,155). The book was stable: 1.2–1.7% bad at 12 months across every quarter."],
-    ["Feature funnel","194 candidates → correlation filter → VIF → Information Value → stepwise selection → 19 final features, all significant."],
-    ["Validate on unseen loans","Tested on a held-out set of 6,307 loans and reproduced the model's scores exactly from the exported bundle."]
-  ],
-  challenges:[
-    ["The best-looking model was wrong","Early runs scored a Gini of 0.56. They were using an employer name typed as free text, a postcode, and an instalment amount that leaks information about the loan itself.","Removed all three. Gini fell to 0.44, which was the honest number. A falling score was the real finding."],
-    ["Platform defects","Some results from the modelling platform didn't add up, including a data join that matched 15 rows instead of 50,631.","Audited the pipeline and reported 10 defects to the product team with evidence for each."]
-  ],
-  results:[["0.44 / 0.72","test Gini / AUC"],["15×","default spread, riskiest vs safest decile"],["60%","of defaults in the riskiest 30%"],["3.81% → 2.21%","approved bad rate after declining the riskiest 30%"]]
-}
-,{
-  id:"guidance", feature:true, badge:"Personal · RAG", link:"https://github.com/vivek9721-bs/nbfc-guidance-tracker",
-  title:"Did Management Deliver? NBFC Guidance Tracker",
-  short:"Reads three years of Bajaj Finance earnings calls, extracts every numeric promise management made, and checks each against what they later reported, with the exact quote behind every claim.",
-  tags:["RAG","BM25 + Embeddings","Gemini","Pydantic","Streamlit","pypdf"],
-  metrics:[["54","guidance targets, 0 unverified quotes"],["11 / 12","judged targets delivered"],["63%","hit@1, hybrid search"]],
-  problem:"On earnings calls, lenders give explicit targets like 'AUM growth of 26% to 28%' or 'credit cost of 175 to 185 bps'. Almost nobody goes back and checks them systematically, and an LLM asked to do it will happily invent quotes. The goal: an auditable checker where every verdict links to real words from a real call.",
-  pipeline:[
-    ["Ingest","10 exchange-filed transcript PDFs → drop cover letters and headers → 939 speaker turns tagged management / analyst / moderator, across three different transcript layouts."],
+    ["Ingest","10 exchange-filed transcript PDFs → cover letters and headers dropped → 939 speaker turns tagged management / analyst / moderator, across three different transcript layouts."],
     ["Hybrid index","776 passages, each prefixed with company, quarter and speaker. Indexed with BM25 (exact numbers) and BGE-small embeddings (meaning), merged by Reciprocal Rank Fusion."],
     ["Extract promises","Gemini at temperature 0 with a Pydantic schema lists every forward-looking numeric target. Each quote is fuzzy-matched against the transcript; unmatched items are dropped."],
-    ["Verify","Evidence is searched only in calls held after the fiscal year ended, so a promise can't be 'confirmed' by text from before the result was known. The judge must quote its evidence, and that quote is verified too."]
+    ["Verify without look-ahead","Evidence is searched only in calls held after the fiscal year ended. The judge must quote its evidence, and that quote is verified too, or the verdict is downgraded."]
   ],
   challenges:[
-    ["A filing labelled the wrong quarter","One exchange filing called the September 2024 quarter 'Q2 FY2024' instead of Q2 FY25, which would have broken the timeline.","Read the quarter from the filing's 'quarter ended <date>' line and derive the fiscal quarter from the date instead of trusting the label."],
-    ["Free-tier quota ran out mid-run","The best Gemini model allows only 20 requests a day on the free tier.","Built a cache (reruns cost nothing and are reproducible) and an automatic fallback chain across models, and batched verification to one call per fiscal year (4 calls instead of ~25)."],
-    ["Which search method actually works?","It's easy to claim hybrid search is better without proof.","Built a 60-question evaluation: hybrid ranks the right passage first 63% of the time vs 53% for keywords and 47% for embeddings alone."]
+    ["A filing labelled the wrong quarter","One exchange filing called the September 2024 quarter 'Q2 FY2024', which would have silently broken the timeline.","Derived the fiscal quarter from the filing's 'quarter ended <date>' line instead of trusting the label."],
+    ["Free-tier quota ran out mid-run","The best Gemini model allows 20 requests a day.","Disk cache (reruns are free and reproducible), automatic model fallback, and verification batched to one call per fiscal year: 4 calls instead of ~25."],
+    ["Does hybrid search actually help?","It's easy to claim, harder to prove.","Built a 60-question benchmark: hybrid ranks the right passage first 63% of the time, vs 53% for keywords and 47% for embeddings alone."]
   ],
-  results:[["54","guidance statements, 0 dropped quotes"],["92/100","delivery score (11 of 12 judged)"],["0.707","MRR, hybrid search"],["10","earnings calls, Q3 FY23 – Q4 FY26"]]
+  results:[["0.707","MRR, hybrid (BM25 0.657 · dense 0.572)"],["54","guidance targets, 0 dropped quotes"],["92 / 100","management delivery score"],["10","earnings calls, Q3 FY23 – Q4 FY26"]]
 },
 {
-  id:"credit", badge:"Personal · Credit AI", link:"https://github.com/vivek9721-bs/credit-decision-explainer",
+  id:"credit", cats:["credit","llm"], badge:"Personal · Explainable ML", link:"https://github.com/vivek9721-bs/credit-decision-explainer",
   title:"Explainable Loan Decisions",
-  short:"A scorecard that tells every rejected applicant exactly why, writes an RBI Fair-Practices-style letter, and measures what that transparency costs against a LightGBM challenger.",
-  tags:["Scorecard","WoE / IV","LightGBM","SHAP","PSI","Reject Inference","Gemini"],
-  metrics:[["0.474","scorecard Gini"],["0.024","Gini cost of explainability"],["20 / 20","compliant letters"]],
-  problem:"Lenders must tell rejected applicants the main reasons in writing, and those reasons have to be true, specific and free of protected attributes. Black-box models make that hard. The question: how much accuracy do you actually give up by using a model you can fully explain?",
+  short:"A credit model that gives every rejected applicant their real reasons and an LLM-written letter with guardrails. It measures what transparency costs against LightGBM.",
+  flow:[["307K loans","no protected attrs"],["WoE scorecard","PDO = 20"],["Reason codes","points lost",1],["Gemini letter","rule checks"],["Compliant","20 / 20",2]],
+  metrics:[["0.474","scorecard Gini"],["0.024","cost vs LightGBM"],["20 / 20","compliant letters"]],
+  tags:["Scorecard","WoE / IV","LightGBM","SHAP","PSI","Reject inference","Gemini","Streamlit"],
+  problem:"Lenders must tell rejected applicants the main reasons in writing, and those reasons have to be true, specific and free of protected attributes. Black-box models make that hard. The question: how much accuracy do you actually give up by using a model you can fully explain, and can an LLM write the letter safely?",
   pipeline:[
-    ["Features without protected attributes","16 features from 307,511 Home Credit applications. Gender, age, marital status and region are not inputs; they're kept aside only to audit outcomes."],
-    ["Scorecard","Monotonic binning → Weight of Evidence → Information Value filter → logistic regression → points (600 = 50:1 odds, 20 points doubles the odds)."],
-    ["Reason codes","For a declined applicant: the features where they lost the most points versus the best band. Deterministic: same applicant, same reasons."],
-    ["Letter with guardrails","Gemini writes the letter only from the given reasons; code checks every reason appears, no prohibited or internal terms leak, and the RBI Ombudsman paragraph is present. Any failure falls back to a fixed template."]
+    ["Features without protected attributes","16 features from 307,511 Home Credit applications. Gender, age and marital status are never inputs; they're kept aside only to audit outcomes."],
+    ["Scorecard vs challenger","Monotonic binning → Weight of Evidence → IV filter → logistic regression → points. LightGBM with SHAP on the same data as the challenger."],
+    ["Reason codes + letter","Reasons = features where the applicant lost the most points. Gemini writes the letter from those reasons only; code checks coverage, banned terms, jargon and the RBI Ombudsman paragraph, with a template fallback."],
+    ["Validation pack","Decile rank ordering, calibration, VIF and p-values, PSI stability, and a reject-inference experiment."]
   ],
   challenges:[
-    ["Age wasn't an input, but it still mattered","The fairness audit showed under-30s approved 41% of the time vs 87% for over-60s.","Traced it to proxy features (employment, phone and ID tenure correlate with age). Documented it: dropping a column doesn't drop its influence, so outcomes must be audited."],
-    ["The LLM leaked internal jargon","3 of 20 Gemini letters mentioned 'points', an internal scoring term.","The deterministic checker caught all 3 and swapped in the template, so 20/20 applicants still received a compliant letter."],
-    ["Lending data only shows approved loans","A model never sees how rejected applicants would have behaved (selection bias).","Simulated an old policy that declined 30%, hid their outcomes and measured: training on approvals alone cost 0.028 Gini and underestimated rejects' risk by a third. Plain reject inference fixed nothing; an expert uplift fixed calibration but not ranking."]
+    ["Age wasn't an input, but it still mattered","Under-30s were approved 41% of the time vs 87% for over-60s.","Traced it to proxy features (job, phone and ID tenure). Removing a column doesn't remove its influence, so outcomes must be audited."],
+    ["The LLM leaked internal jargon","3 of 20 letters mentioned 'points'.","The deterministic checker caught all 3 and used the template: 20/20 compliant."],
+    ["Lending data only shows approved loans","Rejected applicants' outcomes are never observed.","Simulated it. Selection bias cost 0.028 Gini and understated rejects' risk by a third. Textbook fuzzy augmentation fixed nothing; an expert uplift fixed calibration but not ranking."]
   ],
-  results:[["0.474 vs 0.498","Gini: scorecard vs LightGBM"],["8.07% → 4.42%","default rate, all vs approved"],["62%","of defaults in the riskiest 30%"],["0.57 pts","worst-decile calibration gap"]]
+  results:[["0.474 vs 0.498","Gini: scorecard vs LightGBM"],["8.07% → 4.42%","default rate, all vs approved"],["62%","of defaults in the riskiest 30%"],["0.57 pts","worst calibration gap per decile"]]
+},
+{
+  id:"docparser", cats:["docai","llm"], badge:"FinVij · Production", work:true,
+  title:"Document Intelligence for KYC",
+  short:"Reads Indian ID and business documents into validated JSON. A fine-tuned vision model handles cards and a CPU-only OCR engine handles the rest. Every result is routed to accept, review or reject.",
+  flow:[["Upload","PDF / photo"],["Quality gate","blur · skew · crop"],["Qwen3-VL · OCR","GPU · CPU",1],["Validators","Verhoeff · regex"],["Decision","accept / review",2]],
+  metrics:[["97.0%","fields, unseen docs"],["0","invented values"],["<0.5 s","native PDFs, CPU"]],
+  tags:["Qwen3-VL 4B","QLoRA","Ollama","FastAPI","RapidOCR","ONNX Runtime","OpenCV"],
+  problem:"Lenders collect PAN, Aadhaar, GST and payslip documents for every loan. Typing them in by hand is slow, but an AI that guesses is worse: a wrong PAN number in a loan file costs far more than a blank field a person fills in. The design rule: a wrong value is worse than a missing one.",
+  pipeline:[
+    ["Intake & quality","Detects born-digital vs scanned PDFs. OpenCV checks blur, noise, brightness, skew and cropping, then applies adaptive preprocessing."],
+    ["Extraction","Cards: a fine-tuned Qwen3-VL 4B (QLoRA, quantised, served by Ollama). Business documents: RapidOCR (PP-OCR on ONNX Runtime, CPU) plus position and pattern rules."],
+    ["Validation","Format checks per field, the Verhoeff checksum for Aadhaar, GSTIN check digits, and payslip arithmetic (gross − deductions = net)."],
+    ["Decision","A confidence score routes every document to accept (≥ 0.85), review or reject, so people only see the uncertain ones."]
+  ],
+  challenges:[
+    ["Long prompts silently broke extraction","Aadhaar addresses came back empty with no error. The production prompt had grown to ~7,000 characters vs the 394 used in training.","Served the training prompt again: address recall went from 3/7 to 7/7. Lesson: keep inference identical to training."],
+    ["The model invented plausible values","It completed partial numbers and turned a printed birth year into a full date.","Validators and review routing catch them, and per-document correction data fed a retrained v2 that halved wrong values."],
+    ["GPU cost for every document","A vision model needs a GPU and 6–20 s per document.","A model-free reader on CPU: native PDFs read straight from their text in under half a second."]
+  ],
+  results:[["97.0%","field accuracy, v2 on 200 unseen docs (v1: 94.8%)"],["31 → 15","wrong values after retraining"],["0","invented values"],["100%","latest GST test set (v2 reader)"]]
+},
+{
+  id:"scorecard", cats:["credit"], badge:"FinVij · Credit risk", work:true,
+  title:"18-Month Default Scorecard",
+  short:"Predicts which borrowers will reach 90+ days past due within 18 months. Built from 4.4M bureau records, with the leakage caught before it shipped.",
+  flow:[["4.4M tradelines","1.1M DPD rows"],["Vintage + roll","bad = 90+ DPD"],["Feature funnel","194 → 19",1],["Scorecard","Gini 0.44"],["Cut-off","3.81 → 2.21%",2]],
+  metrics:[["0.44","test Gini"],["15×","decile risk spread"],["10","platform defects found"]],
+  tags:["Python","Pandas","Scorecards","WoE / IV","Vintage analysis","Roll rates","Excel"],
+  problem:"A lender wants to know, at the moment of application, how likely a borrower is to stop paying. The hard part isn't fitting a model. It's deciding what 'bad' means, how long to watch, and making sure the model can't see the future.",
+  pipeline:[
+    ["Prove the split","99.2% of bureau payment history ends before the application date, so inputs can't contain the outcome."],
+    ["Define 'bad' with roll rates","Once a loan hits 90+ days past due, 95.4% stay there and only 1.8% recover, so 90+ DPD is the target."],
+    ["Pick the window","Vintage curves never flattened, so 18 months was chosen for enough defaults to model (1,155)."],
+    ["Feature funnel","194 candidates → correlation → VIF → Information Value → stepwise → 19 features, all significant."]
+  ],
+  challenges:[
+    ["The best-looking model was wrong","Early runs hit Gini 0.56 using a free-text employer name, a postcode and a leaked instalment amount.","Removed all three. Gini fell to the honest 0.44, and the falling number was the finding."],
+    ["The platform didn't add up","A data join matched 15 rows instead of 50,631.","Audited the pipeline and reported 10 defects with evidence."]
+  ],
+  results:[["0.44 / 0.72","test Gini / AUC"],["15×","default spread, riskiest vs safest decile"],["60%","of defaults in the riskiest 30%"],["3.81% → 2.21%","approved bad rate at a 70% approval"]]
 }
 ];
 
-const arrow='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const flowHTML=f=>f.map((n,i)=>`${i?'<span class="arrow"></span>':''}<div class="node ${n[2]===1?'hot':n[2]===2?'end':''}"><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join("");
 
-const ORDER=["docparser","guidance","scorecard","credit"];
-PROJECTS.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));
-document.getElementById("grid").innerHTML = PROJECTS.map(p=>`
-  <article class="card proj reveal ${p.feature?"feature":""}" data-id="${p.id}" tabindex="0" role="button" aria-label="Open ${esc(p.title)}">
-    <div class="proj-top"><h3>${esc(p.title)}</h3><span class="badge">${p.badge}</span></div>
-    <p>${esc(p.short)}</p>
-    ${p.metrics.length?`<div class="metrics">${p.metrics.map(m=>`<div class="metric"><b>${m[0]}</b><span>${m[1]}</span></div>`).join("")}</div>`:""}
-    <div class="proj-foot"><div>${p.tags.slice(0,5).map(t=>`<span class="tag">${t}</span>`).join("")}</div><span class="more">Read the story ${arrow}</span></div>
-  </article>`).join("");
+document.getElementById("grid").innerHTML=PROJECTS.map(p=>`
+<article class="card proj reveal" data-id="${p.id}" data-cats="${p.cats.join(' ')}">
+  <div class="ptop"><h3>${p.title}</h3><span class="badge ${p.work?'work':''}">${p.badge}</span></div>
+  <p class="short">${p.short}</p>
+  <div class="flow">${flowHTML(p.flow)}</div>
+  <div class="pm">${p.metrics.map(m=>`<div><div class="n">${m[0]}</div><p>${m[1]}</p></div>`).join("")}</div>
+  <div class="pact">
+    <button class="explore" data-open="${p.id}">Explore architecture ${ARR}</button>
+    ${p.link?`<a class="icon-btn gh" href="${p.link}" target="_blank" rel="noopener" aria-label="Code on GitHub">${GH}</a>`:""}
+  </div>
+</article>`).join("");
 
-const bg=document.getElementById("modalBg"), modal=document.getElementById("modal");
-let lastFocus=null;
-function openProject(id){
-  const p=PROJECTS.find(x=>x.id===id); if(!p) return;
-  lastFocus=document.activeElement;
+/* modal */
+const overlay=document.getElementById("overlay"), modal=document.getElementById("modal");
+function openP(id){
+  const p=PROJECTS.find(x=>x.id===id);
   modal.innerHTML=`
-    <div class="modal-head">
-      <span class="badge">${p.badge}</span>
-      <h3>${esc(p.title)}</h3>
-      <div>${p.tags.map(t=>`<span class="tag">${t}</span>`).join("")}</div>
-      ${p.link?`<a class="btn" style="margin-top:12px" href="${p.link}" target="_blank" rel="noopener">View code on GitHub</a>`:""}
-      <button class="icon-btn close" id="closeBtn" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    </div>
-    <div class="modal-body">
-      <div class="mb-sec"><h4>The problem</h4><p>${esc(p.problem)}</p></div>
-      <div class="mb-sec"><h4>How it works</h4><div class="pipeline">${p.pipeline.map((s,i)=>`
-        <div class="stage"><div class="stage-n">${String(i+1).padStart(2,"0")}</div><div><h5>${esc(s[0])}</h5><p>${esc(s[1])}</p></div></div>`).join("")}</div></div>
-      ${p.challenges.length?`<div class="mb-sec"><h4>What broke &amp; how I fixed it</h4>${p.challenges.map(c=>`
-        <div class="cs"><div class="c"><span class="lbl">Challenge</span><b>${esc(c[0])}</b><p>${esc(c[1])}</p></div><div class="s"><span class="lbl">Solution</span><p>${esc(c[2])}</p></div></div>`).join("")}</div>`:""}
-      ${p.results.length?`<div class="mb-sec" style="margin-bottom:0"><h4>Results</h4><div class="mgrid">${p.results.map(r=>`<div class="metric"><b>${r[0]}</b><span>${r[1]}</span></div>`).join("")}</div></div>`:""}
-    </div>`;
-  bg.classList.add("open"); document.body.style.overflow="hidden";
-  document.getElementById("closeBtn").onclick=closeModal;
-  document.getElementById("closeBtn").focus();
+  <div class="mh"><span class="badge ${p.work?'work':''}">${p.badge}</span><h3>${p.title}</h3>
+    <div class="chips" style="margin-top:0">${p.tags.map(t=>`<span class="chip">${t}</span>`).join("")}</div>
+    ${p.link?`<a class="btn sm" style="margin-top:16px" href="${p.link}" target="_blank" rel="noopener">${GH} View code on GitHub</a>`:`<p style="margin-top:14px;font-size:13px;color:var(--faint)">Company project: code is private.</p>`}
+    <button class="icon-btn close" aria-label="Close" onclick="closeP()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="mb">
+    <h5>The problem</h5><p>${esc(p.problem)}</p>
+    <h5>Architecture</h5><div class="flow" style="margin-bottom:20px">${flowHTML(p.flow)}</div>
+    <div>${p.pipeline.map((s,i)=>`<div class="step"><div class="no">0${i+1}</div><div><b>${esc(s[0])}</b><p>${esc(s[1])}</p></div></div>`).join("")}</div>
+    <h5>What broke, and how I fixed it</h5>${p.challenges.map(c=>`<div class="chal"><b>${esc(c[0])}</b><p>${esc(c[1])}</p><p class="fix">${esc(c[2])}</p></div>`).join("")}
+    <h5>Results</h5><div class="res">${p.results.map(r=>`<div><div class="n">${esc(r[0])}</div><p>${esc(r[1])}</p></div>`).join("")}</div>
+  </div>`;
+  overlay.classList.add("open"); document.body.style.overflow="hidden"; overlay.scrollTop=0;
 }
-function closeModal(){bg.classList.remove("open");document.body.style.overflow="";if(lastFocus)lastFocus.focus();}
-document.getElementById("grid").addEventListener("click",e=>{const c=e.target.closest(".proj");if(c)openProject(c.dataset.id);});
-document.getElementById("grid").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("proj")){e.preventDefault();openProject(e.target.dataset.id);}});
-bg.addEventListener("click",e=>{if(e.target===bg)closeModal();});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&bg.classList.contains("open"))closeModal();});
+function closeP(){overlay.classList.remove("open");document.body.style.overflow=""}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-open]"); if(b) openP(b.dataset.open);});
+document.querySelectorAll(".proj").forEach(c=>c.addEventListener("click",e=>{if(!e.target.closest("a,button")) openP(c.dataset.id)}));
+overlay.addEventListener("click",e=>{if(e.target===overlay) closeP()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape") closeP()});
 
-// theme
-const root=document.documentElement;
-try{const t=localStorage.getItem("theme");if(t)root.dataset.theme=t;}catch(e){}
-document.getElementById("theme").onclick=()=>{
-  const dark=root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
-  root.dataset.theme=dark?"light":"dark";
-  try{localStorage.setItem("theme",root.dataset.theme);}catch(e){}
-};
-// mobile menu
+/* filters */
+document.getElementById("filters").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b) return;
+  document.querySelectorAll("#filters button").forEach(x=>x.classList.toggle("on",x===b));
+  document.querySelectorAll(".proj").forEach(c=>c.classList.toggle("hide",b.dataset.f!=="all"&&!c.dataset.cats.split(" ").includes(b.dataset.f)));
+});
+
+/* cursor glow on cards */
+document.addEventListener("pointermove",e=>{const c=e.target.closest(".card"); if(!c) return; const r=c.getBoundingClientRect();
+  c.style.setProperty("--mx",(e.clientX-r.left)+"px"); c.style.setProperty("--my",(e.clientY-r.top)+"px");});
+
+/* rotating words */
+const words=["hybrid RAG","fine-tuned vision models","explainable credit models","LLMs with guardrails"];
+const rotor=document.getElementById("rotor"); let wi=0;
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+  setInterval(()=>{wi=(wi+1)%words.length; const t=words[wi]; let i=0; rotor.textContent="";
+    const iv=setInterval(()=>{rotor.textContent=t.slice(0,++i); if(i>=t.length) clearInterval(iv)},45);},2800);
+}
+
+/* reveal + count-up */
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting) return; en.target.classList.add("in");
+  en.target.querySelectorAll("[data-count]").forEach(countUp); io.unobserve(en.target)}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+function countUp(el){const end=+el.dataset.count, dec=+el.dataset.dec||0, suf=el.dataset.suf||""; const t0=performance.now();
+  (function f(t){const k=Math.min(1,(t-t0)/1100), v=end*(1-Math.pow(1-k,3)); el.textContent=v.toFixed(dec)+suf; if(k<1) requestAnimationFrame(f)})(t0);}
+
+/* nav, progress, theme, menu */
+const nav=document.getElementById("nav"), prog=document.getElementById("progress");
+addEventListener("scroll",()=>{nav.classList.toggle("scrolled",scrollY>10);
+  prog.style.width=(scrollY/(document.documentElement.scrollHeight-innerHeight)*100)+"%"},{passive:true});
+const root=document.documentElement, saved=localStorage.getItem("theme");
+if(saved) root.dataset.theme=saved; else if(matchMedia("(prefers-color-scheme: dark)").matches) root.dataset.theme="dark";
+document.getElementById("theme").onclick=()=>{root.dataset.theme=root.dataset.theme==="dark"?"light":"dark"; localStorage.setItem("theme",root.dataset.theme)};
 const links=document.getElementById("links");
 document.getElementById("menu").onclick=()=>links.classList.toggle("open");
-links.addEventListener("click",e=>{if(e.target.tagName==="A")links.classList.remove("open");});
-// nav border
-addEventListener("scroll",()=>document.getElementById("nav").classList.toggle("scrolled",scrollY>8),{passive:true});
-// reveal
-const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target);}}),{threshold:.12});
-document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+links.addEventListener("click",e=>{if(e.target.matches("a")) links.classList.remove("open")});
 </script>
 </body>
 </html>

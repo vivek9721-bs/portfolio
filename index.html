@@ -412,7 +412,7 @@ const PROJECTS = [
   id:"credit", badge:"Personal · Credit AI", link:"https://github.com/vivek9721-bs/credit-decision-explainer",
   title:"Explainable Loan Decisions",
   short:"A scorecard that tells every rejected applicant exactly why, writes an RBI Fair-Practices-style letter, and measures what that transparency costs against a LightGBM challenger.",
-  tags:["Scorecard","WoE / IV","LightGBM","SHAP","Gemini","Streamlit"],
+  tags:["Scorecard","WoE / IV","LightGBM","SHAP","PSI","Reject Inference","Gemini"],
   metrics:[["0.474","scorecard Gini"],["0.024","Gini cost of explainability"],["20 / 20","compliant letters"]],
   problem:"Lenders must tell rejected applicants the main reasons in writing, and those reasons have to be true, specific and free of protected attributes. Black-box models make that hard. The question: how much accuracy do you actually give up by using a model you can fully explain?",
   pipeline:[
@@ -423,9 +423,10 @@ const PROJECTS = [
   ],
   challenges:[
     ["Age wasn't an input, but it still mattered","The fairness audit showed under-30s approved 41% of the time vs 87% for over-60s.","Traced it to proxy features (employment, phone and ID tenure correlate with age). Documented it: dropping a column doesn't drop its influence, so outcomes must be audited."],
-    ["The LLM leaked internal jargon","3 of 20 Gemini letters mentioned 'points', an internal scoring term.","The deterministic checker caught all 3 and swapped in the template, so 20/20 applicants still received a compliant letter."]
+    ["The LLM leaked internal jargon","3 of 20 Gemini letters mentioned 'points', an internal scoring term.","The deterministic checker caught all 3 and swapped in the template, so 20/20 applicants still received a compliant letter."],
+    ["Lending data only shows approved loans","A model never sees how rejected applicants would have behaved (selection bias).","Simulated an old policy that declined 30%, hid their outcomes and measured: training on approvals alone cost 0.028 Gini and underestimated rejects' risk by a third. Plain reject inference fixed nothing; an expert uplift fixed calibration but not ranking."]
   ],
-  results:[["0.474 vs 0.498","Gini: scorecard vs LightGBM"],["8.07% → 4.42%","default rate, all vs approved"],["17 / 20","LLM letters passed checks first time"],["61,503","held-out test applicants"]]
+  results:[["0.474 vs 0.498","Gini: scorecard vs LightGBM"],["8.07% → 4.42%","default rate, all vs approved"],["62%","of defaults in the riskiest 30%"],["0.57 pts","worst-decile calibration gap"]]
 }
 ];
 

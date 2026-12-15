@@ -14,7 +14,7 @@
   --bg:#f7f8f6; --surface:#ffffff; --surface-2:#f1f4f2; --border:#e2e8e4; --grid:rgba(15,23,42,.045);
   --text:#0c1512; --muted:#55615c; --faint:#8b9691;
   --accent:#0f766e; --accent-2:#14b8a6; --accent-soft:#e3f5f2; --accent-line:#a7e3da;
-  --hot:#c2410c; --hot-soft:#fff1e8; --hot-line:#fdc9a8;
+  --hot:#c2410c; --hot-soft:#fff1e8; --hot-line:#fdc9a8; --blue:#2563eb; --sky:#e8f1ff;
   --shadow:0 1px 2px rgba(12,21,18,.04),0 6px 24px rgba(12,21,18,.06);
   --shadow-lg:0 20px 60px rgba(12,21,18,.18);
   --r:22px;
@@ -23,7 +23,7 @@
   --bg:#0a0f0e; --surface:#111917; --surface-2:#16201e; --border:#22302d; --grid:rgba(255,255,255,.035);
   --text:#e9f1ee; --muted:#9db0aa; --faint:#6c7d78;
   --accent:#2dd4bf; --accent-2:#5eead4; --accent-soft:#0f2724; --accent-line:#1d5b53;
-  --hot:#fb923c; --hot-soft:#2a1a10; --hot-line:#7c3a14;
+  --hot:#fb923c; --hot-soft:#2a1a10; --hot-line:#7c3a14; --blue:#60a5fa; --sky:#0f1d33;
   --shadow:0 1px 2px rgba(0,0,0,.35),0 6px 24px rgba(0,0,0,.3);
   --shadow-lg:0 20px 60px rgba(0,0,0,.6);
 }
@@ -109,28 +109,33 @@ h2{font-size:clamp(34px,4.6vw,52px);letter-spacing:-.035em;line-height:1.05;font
 /* project cards */
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s,opacity .3s}
-.card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--accent-2) 12%,transparent),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
-.card:hover::before{opacity:1}
+.proj::before{content:"";position:absolute;inset:0;background:var(--sky);clip-path:circle(0px at var(--mx,50%) var(--my,50%));
+  transition:clip-path .65s cubic-bezier(.3,.7,.2,1);pointer-events:none;z-index:0}
+.proj:hover::before{clip-path:circle(150% at var(--mx,50%) var(--my,50%))}
+.proj>*{position:relative;z-index:1}
 .proj{padding:30px;display:flex;flex-direction:column;cursor:pointer}
 .proj:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
 .proj.hide{display:none}
 .ptop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .badge{font:600 11px "JetBrains Mono",monospace;padding:5px 10px;border-radius:8px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-line);white-space:nowrap}
-.badge.work{background:var(--hot-soft);color:var(--hot);border-color:var(--hot-line)}
+.badge.work{background:color-mix(in srgb,var(--blue) 10%,var(--surface));color:var(--blue);border-color:color-mix(in srgb,var(--blue) 35%,transparent)}
 .proj h3{font-size:25px;letter-spacing:-.025em;line-height:1.2;font-weight:800}
 .proj .short{color:var(--muted);font-size:15px;margin:10px 0 20px}
-.flow{background:var(--surface-2);border:1px solid var(--border);border-radius:16px;padding:18px 12px;display:flex;align-items:center}
-.flow::-webkit-scrollbar{display:none}
-.node{flex:1 1 0;min-width:0;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 5px;text-align:center;overflow-wrap:anywhere}
-.node b{display:block;font:700 10px "JetBrains Mono",monospace;line-height:1.3}
-.node span{display:block;font:400 9px "JetBrains Mono",monospace;color:var(--faint);margin-top:3px;line-height:1.3}
-.node.hot{border-color:var(--hot);background:var(--hot-soft)}
-.node.hot b{color:var(--hot)}
-.node.end{background:var(--text);border-color:var(--text)}
-.node.end b{color:var(--bg)}
-.node.end span{color:var(--accent-2)}
-.arrow{flex:0 0 12px;height:1.5px;background:var(--faint);position:relative;margin:0 3px}
-.arrow::after{content:"";position:absolute;right:-1px;top:-3.5px;border:4px solid transparent;border-left:5px solid var(--faint);border-right:0}
+.flow{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;padding:22px 14px 18px;border-radius:16px;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--sky) 55%,var(--surface)),var(--surface));border:1px solid var(--border)}
+.node{position:relative;text-align:center;padding-top:36px;min-width:0}
+.node i{position:absolute;top:0;left:50%;transform:translateX(-50%);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
+  font:700 11px "JetBrains Mono",monospace;font-style:normal;background:var(--surface);color:var(--accent);border:2px solid var(--accent-line);z-index:1}
+.node:not(:first-child)::before{content:"";position:absolute;top:13px;left:calc(-50% - 3px);right:calc(50% + 3px);height:2px;
+  background:repeating-linear-gradient(90deg,var(--accent-line) 0 6px,transparent 6px 10px)}
+.node b{display:block;font:700 11px/1.3 "JetBrains Mono",monospace;overflow-wrap:anywhere}
+.node span{display:block;font:400 9.5px/1.35 "JetBrains Mono",monospace;color:var(--faint);margin-top:3px}
+.node.key i{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 18%,transparent)}
+.node.key b{color:var(--accent)}
+.node.end i{background:var(--blue);border-color:var(--blue);color:#fff}
+.node .alt{display:flex;flex-direction:column;gap:4px;margin-top:2px}
+.node .alt em{font:700 10px "JetBrains Mono",monospace;font-style:normal;padding:3px 4px;border-radius:6px;background:var(--surface);border:1px solid var(--accent-line);color:var(--accent)}
+.node .alt em+em{border-color:color-mix(in srgb,var(--blue) 45%,transparent);color:var(--blue)}
 .pm{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0;padding-top:20px;border-top:1px solid var(--border)}
 .pm .n{font:700 20px "JetBrains Mono",monospace;letter-spacing:-.02em}
 .pm p{font-size:11.5px;color:var(--muted);font-family:"JetBrains Mono",monospace;line-height:1.4;margin-top:3px}
@@ -241,11 +246,11 @@ footer{padding:40px 0 50px;text-align:center;color:var(--faint);font-size:13px}
   .mh,.mb{padding-left:22px;padding-right:22px}
   .nav-res{display:none}
   .ptop{flex-direction:column-reverse}
-  .flow{flex-direction:column;align-items:stretch;padding:14px}
-  .node{flex:none;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;padding:8px 12px}
-  .node span{margin-top:0;text-align:right}
-  .arrow{flex:0 0 12px;width:1.5px;height:12px;align-self:center;margin:2px 0}
-  .arrow::after{top:auto;bottom:-2px;right:-3.5px;border:4px solid transparent;border-top:5px solid var(--faint);border-bottom:0}
+  .flow{grid-auto-flow:row;gap:10px;padding:16px}
+  .node{text-align:left;padding:3px 0 3px 42px;min-height:28px}
+  .node i{left:0;transform:none}
+  .node:not(:first-child)::before{left:13px;right:auto;top:-12px;height:14px;width:2px;background:var(--accent-line)}
+  .node .alt{flex-direction:row}
 }
 </style>
 </head>
@@ -326,23 +331,22 @@ hallucinated quotes   <span class="o">0</span>
         <span class="mono">Jul 2026 – Dec 2026 · Hyderabad</span>
         <h3>FinVij</h3>
         <p class="role">AI / ML Intern · Practice School II</p>
-        <div class="chips"><span class="chip">Qwen3-VL</span><span class="chip">QLoRA</span><span class="chip">RapidOCR</span><span class="chip">FastAPI</span><span class="chip">OpenCV</span><span class="chip">Pandas</span><span class="chip">Scorecards</span></div>
+        <div class="chips"><span class="chip">Qwen3-VL</span><span class="chip">QLoRA</span><span class="chip">RapidOCR</span><span class="chip">ONNX</span><span class="chip">FastAPI</span><span class="chip">Ollama</span><span class="chip">OpenCV</span><span class="chip">Scorecards</span></div>
       </div>
       <div>
         <div class="stream">
           <h4>Document AI for KYC and business documents</h4>
           <ul>
-            <li>Worked on a fine-tuned <b>Qwen3-VL 4B</b> vision-language model (QLoRA) that reads PAN, Aadhaar and driving licences into validated JSON. I stress-tested it on real documents and wrote the correction data for retraining.</li>
-            <li>The retrained model reached <b>97.0% field accuracy on 200 unseen documents</b> (from 94.8%), halving wrong values, with <b>0 invented values</b>.</li>
-            <li>Worked on a <b>CPU-only</b> RapidOCR + rules reader for GST, incorporation and payslip documents: native PDFs in <b>under 0.5 s</b>, 100% on the latest GST test set.</li>
+            <li>Improved a fine-tuned <b>Qwen3-VL 4B</b> vision-language model (QLoRA, served in-house via Ollama + FastAPI) by stress-testing it on real documents and writing the correction data for retraining: <b>94.8% → 97.0% field accuracy on 200 unseen documents</b>, wrong values halved, <b>0 invented values</b>.</li>
+            <li>Moved <b>PAN and Aadhaar to a CPU-only reader</b> (RapidOCR + position rules, no GPU). On a blind test of 242 cards it beat the vision model: every field right on <b>90.9%</b> of PANs (vs 87.9%) and <b>83.2%</b> of Aadhaar cards (vs 59.4%).</li>
+            <li>Extended the CPU pipeline to GST, incorporation, payslip and Udyam documents: <b>100%</b> on the latest GST set, native PDFs in <b>under 0.5 s</b>.</li>
+            <li>Automated <b>accept / review / reject</b> routing with field validation (Verhoeff checksum, format rules) and confidence scoring.</li>
           </ul>
         </div>
         <div class="stream">
-          <h4>Credit risk: 18-month application scorecard</h4>
+          <h4>Credit risk scorecard</h4>
           <ul>
-            <li>Built a default model from <b>4.4M bureau records</b> and <b>1.1M monthly repayment rows</b>: vintage curves, roll rates (95.4% of 90+ DPD loans never recover), 194 → 19 features.</li>
-            <li>Caught <b>3 leaking features</b> that inflated Gini from 0.44 to 0.56. Final test Gini <b>0.44</b>. Declining the riskiest 30% cuts the approved bad rate <b>3.81% → 2.21%</b>.</li>
-            <li>Audited the modelling platform and reported <b>10 defects</b> with evidence, including a join that matched 15 rows instead of 50,631.</li>
+            <li>18-month default model from <b>4.4M bureau records</b>: caught <b>3 leaking features</b> (final Gini <b>0.44</b>), and reported <b>10 platform defects</b>.</li>
           </ul>
         </div>
         <div class="stream">
@@ -454,23 +458,23 @@ const PROJECTS = [
 {
   id:"docparser", cats:["docai","llm"], badge:"FinVij · Production", work:true,
   title:"Document Intelligence for KYC",
-  short:"Reads Indian ID and business documents into validated JSON. A fine-tuned vision model handles cards and a CPU-only OCR engine handles the rest. Every result is routed to accept, review or reject.",
-  flow:[["Upload","PDF / photo"],["Quality gate","blur · skew · crop"],["Qwen3-VL · OCR","GPU · CPU",1],["Validators","Verhoeff · regex"],["Decision","accept / review",2]],
-  metrics:[["97.0%","fields, unseen docs"],["0","invented values"],["<0.5 s","native PDFs, CPU"]],
-  tags:["Qwen3-VL 4B","QLoRA","Ollama","FastAPI","RapidOCR","ONNX Runtime","OpenCV"],
+  short:"Reads Indian KYC and business documents into validated JSON with two readers: a fine-tuned vision model on GPU, and a CPU-only OCR engine that now handles PAN, Aadhaar, GST, payslips and more. Every result is routed to accept, review or reject.",
+  flow:[["Upload","PDF / photo"],["Quality gate","blur · skew · crop"],["Qwen3-VL · GPU|RapidOCR · CPU","",3],["Validators","Verhoeff · regex",1],["Decision","accept / review",2]],
+  metrics:[["97.0%","VLM fields, unseen docs"],["90.9%","PAN all-fields, CPU"],["<0.5 s","native PDFs, CPU"]],
+  tags:["Qwen3-VL 4B","QLoRA","Ollama","RapidOCR","ONNX Runtime","FastAPI","OpenCV"],
   problem:"Lenders collect PAN, Aadhaar, GST and payslip documents for every loan. Typing them in by hand is slow, but an AI that guesses is worse: a wrong PAN number in a loan file costs far more than a blank field a person fills in. The design rule: a wrong value is worse than a missing one.",
   pipeline:[
     ["Intake & quality","Detects born-digital vs scanned PDFs. OpenCV checks blur, noise, brightness, skew and cropping, then applies adaptive preprocessing."],
-    ["Extraction","Cards: a fine-tuned Qwen3-VL 4B (QLoRA, quantised, served by Ollama). Business documents: RapidOCR (PP-OCR on ONNX Runtime, CPU) plus position and pattern rules."],
+    ["Two readers","GPU: a fine-tuned Qwen3-VL 4B (QLoRA, quantised, served by Ollama). CPU: RapidOCR (PP-OCR models on ONNX Runtime) plus position and pattern rules. PAN and Aadhaar moved to the CPU reader, along with GST, incorporation, payslip and Udyam documents."],
     ["Validation","Format checks per field, the Verhoeff checksum for Aadhaar, GSTIN check digits, and payslip arithmetic (gross − deductions = net)."],
     ["Decision","A confidence score routes every document to accept (≥ 0.85), review or reject, so people only see the uncertain ones."]
   ],
   challenges:[
     ["Long prompts silently broke extraction","Aadhaar addresses came back empty with no error. The production prompt had grown to ~7,000 characters vs the 394 used in training.","Served the training prompt again: address recall went from 3/7 to 7/7. Lesson: keep inference identical to training."],
     ["The model invented plausible values","It completed partial numbers and turned a printed birth year into a full date.","Validators and review routing catch them, and per-document correction data fed a retrained v2 that halved wrong values."],
-    ["GPU cost for every document","A vision model needs a GPU and 6–20 s per document.","A model-free reader on CPU: native PDFs read straight from their text in under half a second."]
+    ["GPU cost for every document","A vision model needs a GPU and 6–20 s per document.","Built the CPU reader and moved PAN and Aadhaar onto it. On a blind test of 242 cards it beat the vision model (PAN 90.9% vs 87.9%, Aadhaar 83.2% vs 59.4% with every field right), and native PDFs are read in under half a second."]
   ],
-  results:[["97.0%","field accuracy, v2 on 200 unseen docs (v1: 94.8%)"],["31 → 15","wrong values after retraining"],["0","invented values"],["100%","latest GST test set (v2 reader)"]]
+  results:[["97.0%","VLM field accuracy on 200 unseen docs (from 94.8%)"],["0","invented values"],["90.9% / 83.2%","PAN / Aadhaar every field right, CPU reader"],["100%","latest GST test set, CPU reader"]]
 },
 {
   id:"scorecard", cats:["credit"], badge:"FinVij · Credit risk", work:true,
@@ -495,7 +499,9 @@ const PROJECTS = [
 ];
 
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-const flowHTML=f=>f.map((n,i)=>`${i?'<span class="arrow"></span>':''}<div class="node ${n[2]===1?'hot':n[2]===2?'end':''}"><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join("");
+const flowHTML=f=>f.map((n,i)=>`<div class="node ${n[2]===1?'key':n[2]===2?'end':''}"><i>${i+1}</i>${n[2]===3
+  ?`<div class="alt">${n[0].split("|").map(x=>`<em>${esc(x)}</em>`).join("")}</div>`
+  :`<b>${esc(n[0])}</b><span>${esc(n[1])}</span>`}</div>`).join("");
 
 document.getElementById("grid").innerHTML=PROJECTS.map(p=>`
 <article class="card proj reveal" data-id="${p.id}" data-cats="${p.cats.join(' ')}">
@@ -541,8 +547,8 @@ document.getElementById("filters").addEventListener("click",e=>{
 });
 
 /* cursor glow on cards */
-document.addEventListener("pointermove",e=>{const c=e.target.closest(".card"); if(!c) return; const r=c.getBoundingClientRect();
-  c.style.setProperty("--mx",(e.clientX-r.left)+"px"); c.style.setProperty("--my",(e.clientY-r.top)+"px");});
+document.querySelectorAll(".proj").forEach(c=>["pointerenter","pointerleave"].forEach(ev=>c.addEventListener(ev,e=>{
+  const r=c.getBoundingClientRect(); c.style.setProperty("--mx",(e.clientX-r.left)+"px"); c.style.setProperty("--my",(e.clientY-r.top)+"px");})));
 
 /* rotating words */
 const words=["hybrid RAG","fine-tuned vision models","explainable credit models","LLMs with guardrails"];
